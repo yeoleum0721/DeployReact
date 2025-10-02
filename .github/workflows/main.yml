@@ -16,8 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      # 소스 코드 체크아웃
-	    - name: Checkout Code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       # Docker Hub 로그인
@@ -28,7 +27,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
       
       # Docker 이미지 빌드 및 푸시
-      - name: Build and push Docker image
+      - name: Build and Push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
